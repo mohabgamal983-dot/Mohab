@@ -10,12 +10,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<!-- Firebase SDKs (v9 Compat: App + Auth + Firestore) -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
 <style>
 :root{--ink:#111216;--ink2:#1c1e24;--gold:#f5c928;--gold2:#ffe27a;--paper:#f5f6f8;--muted:#747986;--line:#e7e8ec;--white:#fff;--green:#159b68;--red:#d84a4a;--shadow:0 18px 55px #11121612;--radius:22px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Cairo",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
-.topbar{background:#101114;color:#fff;border-bottom:1px solid #ffffff15}.topinner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}.brandmark{width:43px;height:43px;border-radius:14px;background:var(--gold);display:grid;place-items:center;color:#101114;font-weight:900;font-size:24px;box-shadow:0 5px 18px #f5c92835}.brandname{font-size:19px;font-weight:900;line-height:1.1}.brandname small{display:block;color:#b9bbc2;font-size:10px;font-weight:600;margin-top:5px;letter-spacing:.4px}.nav{display:flex;align-items:center;gap:8px}.nav button{background:transparent;border:0;color:#d7d8dc;padding:10px 13px;border-radius:12px;font-weight:700}.nav button:hover,.nav button.active{background:#ffffff12;color:var(--gold)}.nav .join{background:var(--gold);color:#171717;padding:11px 17px}.nav .join:hover{background:var(--gold2);color:#111}
+.topbar{background:#101114;color:#fff;border-bottom:1px solid #ffffff15}.topinner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}.brandmark{width:43px;height:43px;border-radius:14px;background:var(--gold);display:grid;place-items:center;color:#101114;font-weight:900;font-size:24px;box-shadow:0 5px 18px #f5c92835}.brandname{font-size:19px;font-weight:900;line-height:1.1}.brandname small{display:block;color:#b9bbc2;font-size:10px;font-weight:600;margin-top:5px;letter-spacing:.4px}.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.nav button{background:transparent;border:0;color:#d7d8dc;padding:10px 13px;border-radius:12px;font-weight:700}.nav button:hover,.nav button.active{background:#ffffff12;color:var(--gold)}.nav .join{background:var(--gold);color:#171717;padding:11px 17px}.nav .join:hover{background:var(--gold2);color:#111}
 .hero{background:radial-gradient(circle at 15% 25%,#37302a 0,#191a1f 33%,#101114 75%);color:white;padding:64px 0 56px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:390px;height:390px;border:1px solid #f5c92820;border-radius:50%;left:-130px;top:-200px;box-shadow:0 0 0 35px #f5c92808,0 0 0 75px #f5c92805}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:800;font-size:13px;background:#f5c92814;border:1px solid #f5c92830;padding:8px 13px;border-radius:99px}.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px #f5c92820}.hero h1{font-size:clamp(32px,5vw,56px);line-height:1.25;margin:18px 0 13px;font-weight:900;max-width:650px}.hero h1 span{color:var(--gold)}.hero p{color:#c3c5cb;line-height:2;font-size:16px;max-width:610px;margin:0}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{border:0;border-radius:13px;padding:12px 19px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:.2s}.btn-primary{background:var(--gold);color:#141414}.btn-primary:hover{background:var(--gold2);transform:translateY(-2px)}.btn-dark{background:#ffffff12;border:1px solid #ffffff2a;color:#fff}.btn-dark:hover{background:#ffffff20}.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:32px;max-width:520px}.stat{border-right:2px solid var(--gold);padding:2px 13px}.stat strong{display:block;font-size:23px;color:#fff}.stat span{font-size:12px;color:#aeb1b9}.hero-art{min-height:300px;display:grid;place-items:center;position:relative}.orbit{width:280px;height:280px;border-radius:50%;border:1px solid #f5c92850;display:grid;place-items:center;box-shadow:0 0 0 25px #f5c92809,0 0 0 55px #f5c92806;position:relative}.bike{width:175px;height:175px;border-radius:45px;background:linear-gradient(145deg,#292b31,#15161a);border:1px solid #ffffff22;display:grid;place-items:center;font-size:75px;box-shadow:0 25px 55px #0008}.float-card{position:absolute;background:#fff;color:#15161a;padding:12px 15px;border-radius:15px;box-shadow:var(--shadow);font-weight:800;font-size:12px}.float-card small{display:block;color:var(--muted);font-weight:600}.fc1{top:25px;right:0}.fc2{bottom:26px;left:0}
-.section{padding:58px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.kicker{color:#a17b00;font-size:12px;font-weight:900;letter-spacing:.4px}.section h2{font-size:clamp(24px,3vw,34px);margin:5px 0 0;font-weight:900}.section-sub{color:var(--muted);font-size:14px;margin-top:7px}.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.search-panel{padding:22px}.search-grid{display:grid;grid-template-columns:1fr 1fr 1.2fr auto;gap:12px;align-items:end}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px;color:#444751}.field input,.field select,.field textarea{width:100%;border:1px solid #dfe1e6;background:#fff;border-radius:12px;padding:12px 13px;outline:none;color:#1b1d22;min-height:48px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#d5a900;box-shadow:0 0 0 3px #f5c92820}.field textarea{min-height:90px;resize:vertical}.search-btn{height:48px;white-space:nowrap}.results-bar{display:flex;justify-content:space-between;align-items:center;margin:25px 0 14px;gap:12px}.results-bar strong{font-size:16px}.muted{color:var(--muted);font-size:13px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.courier{padding:19px;transition:.22s}.courier:hover{transform:translateY(-4px);box-shadow:0 22px 55px #11121618}.courier-top{display:flex;align-items:center;gap:12px}.avatar{width:54px;height:54px;border-radius:17px;background:#fff4c7;color:#725600;display:grid;place-items:center;font-size:22px;font-weight:900;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.courier-name{font-weight:900;font-size:16px}.courier-location{font-size:12px;color:var(--muted);margin-top:3px}.verified{margin-right:auto;background:#e7f7f0;color:#08784e;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:900}.courier-desc{font-size:13px;color:#656a75;line-height:1.8;margin:14px 0}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:11px;padding:5px 9px;border-radius:99px;background:#f3f4f6;color:#515661;font-weight:700}.price-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:15px;padding-top:14px}.price{font-size:20px;font-weight:900}.price small{font-size:11px;color:var(--muted);font-weight:600}.card-actions{display:flex;gap:8px;margin-top:14px}.card-actions a,.card-actions button{flex:1;padding:10px 8px;border-radius:11px;text-align:center;font-size:12px;font-weight:900;text-decoration:none;border:0}.call-action{background:#17181c;color:#fff}.wa-action{background:#e8f8ef;color:#087b4d}.empty{grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted)}.empty .symbol{font-size:36px;margin-bottom:10px}
+.section{padding:58px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.kicker{color:#a17b00;font-size:12px;font-weight:900;letter-spacing:.4px}.section h2{font-size:clamp(24px,3vw,34px);margin:5px 0 0;font-weight:900}.section-sub{color:var(--muted);font-size:14px;margin-top:7px}.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.search-panel{padding:22px}.search-grid{display:grid;grid-template-columns:1fr 1.2fr auto;gap:12px;align-items:end}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px;color:#444751}.field input,.field select,.field textarea{width:100%;border:1px solid #dfe1e6;background:#fff;border-radius:12px;padding:12px 13px;outline:none;color:#1b1d22;min-height:48px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#d5a900;box-shadow:0 0 0 3px #f5c92820}.field textarea{min-height:90px;resize:vertical}.search-btn{height:48px;white-space:nowrap}.results-bar{display:flex;justify-content:space-between;align-items:center;margin:25px 0 14px;gap:12px}.results-bar strong{font-size:16px}.muted{color:var(--muted);font-size:13px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.courier{padding:19px;transition:.22s}.courier:hover{transform:translateY(-4px);box-shadow:0 22px 55px #11121618}.courier-top{display:flex;align-items:center;gap:12px}.avatar{width:54px;height:54px;border-radius:17px;background:#fff4c7;color:#725600;display:grid;place-items:center;font-size:22px;font-weight:900;overflow:hidden}.courier-name{font-weight:900;font-size:16px}.courier-location{font-size:12px;color:var(--muted);margin-top:3px}.verified{margin-right:auto;background:#e7f7f0;color:#08784e;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:900}.courier-desc{font-size:13px;color:#656a75;line-height:1.8;margin:14px 0}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:11px;padding:5px 9px;border-radius:99px;background:#f3f4f6;color:#515661;font-weight:700}.price-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:15px;padding-top:14px}.price{font-size:20px;font-weight:900}.price small{font-size:11px;color:var(--muted);font-weight:600}.card-actions{display:flex;gap:8px;margin-top:14px}.card-actions a,.card-actions button{flex:1;padding:10px 8px;border-radius:11px;text-align:center;font-size:12px;font-weight:900;text-decoration:none;border:0}.call-action{background:#17181c;color:#fff}.wa-action{background:#e8f8ef;color:#087b4d}.empty{grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted)}.empty .symbol{font-size:36px;margin-bottom:10px}
 .how{background:#fff}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{padding:22px;border:1px solid var(--line);border-radius:18px}.stepno{width:38px;height:38px;border-radius:12px;background:#fff3bd;display:grid;place-items:center;font-weight:900;color:#6e5300}.step h3{font-size:16px;margin:13px 0 5px}.step p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}
 .cta{background:#15161a;color:white;border-radius:26px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px}.cta h2{margin:0;font-size:24px}.cta p{color:#b9bbc2;margin:6px 0 0;font-size:13px}
 footer{background:#101114;color:#c2c4cb;padding:30px 0;margin-top:55px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot strong{color:#fff}.foot small{display:block;margin-top:5px;color:#8d9099}.notice{font-size:11px;color:#888b94;max-width:480px;line-height:1.8}
@@ -30,8 +36,17 @@ footer{background:#101114;color:#c2c4cb;padding:30px 0;margin-top:55px}.foot{dis
 .phone-prefix-badge{background:#f3f4f6;color:#111216;font-weight:900;padding:0 12px;height:48px;display:inline-flex;align-items:center;border-right:1px solid #dfe1e6;user-select:none;font-size:14px}
 .phone-prefix-group input{border:0!important;box-shadow:none!important;min-height:48px;height:48px;padding:10px 12px;width:100%;direction:ltr;text-align:left;font-weight:700;letter-spacing:.5px}
 .phone-hint{font-size:11px;color:#747986;margin-top:5px}
-</style>
 
+.auth-box{display:grid;gap:10px}
+.btn-provider{background:#ffffff;color:#1f1f1f;border:1px solid #dadce0;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;padding:11px 16px;width:100%}
+.btn-provider:hover{background:#f8f9fa}
+.btn-fb{background:#1877f2;color:#fff;border:0}
+.btn-fb:hover{background:#1464ce}
+.auth-tabs{display:flex;gap:8px;margin-bottom:14px}
+.auth-tab{flex:1;padding:10px;border-radius:11px;border:1px solid #dfe1e6;background:#f7f8fa;font-weight:800}
+.auth-tab.active{background:var(--gold);border-color:var(--gold);color:#141414}
+.user-pill{background:#ffffff14;border:1px solid #ffffff26;color:#ffd954;padding:7px 12px;border-radius:12px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:8px}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -42,13 +57,15 @@ footer{background:#101114;color:#c2c4cb;padding:30px 0;margin-top:55px}.foot{dis
   <nav class="nav">
    <button class="active" onclick="scrollToSection('find')">ابحث عن مندوب</button>
    <button onclick="scrollToSection('how')">كيف تعمل المنصة؟</button>
-   <button onclick="openAdmin()">لوحة الإدارة</button>
+   <button id="adminNavBtn" onclick="openAdmin()">لوحة الإدارة</button>
    <button onclick="openFeedback()">مقترحات وشكاوى</button>
-   <button type="button" id="langToggle" onclick="toggleLanguage()">English</button>
+   <button type="button" id="authNavBtn" onclick="openAuthModal()">تسجيل الدخول</button>
+   <span id="currentUserBadge" class="user-pill" style="display:none"></span>
    <button class="join" onclick="openRegister()">سجّل كمندوب +</button>
   </nav>
  </div>
 </header>
+
 <section class="hero">
  <div class="wrap hero-grid">
   <div>
@@ -58,6 +75,7 @@ footer{background:#101114;color:#c2c4cb;padding:30px 0;margin-top:55px}.foot{dis
    <div class="hero-actions">
     <button class="btn btn-primary" onclick="scrollToSection('find')">ابحث عن مندوب ←</button>
     <button class="btn btn-dark" onclick="openRegister()">أنا مندوب وعايز أسجّل</button>
+    <button class="btn btn-dark" onclick="openAuthModal()">دخول / حساب جديد</button>
    </div>
    <div class="hero-stats">
     <div class="stat"><strong id="statCouriers">٠</strong><span>مندوب معتمد</span></div>
@@ -67,14 +85,15 @@ footer{background:#101114;color:#c2c4cb;padding:30px 0;margin-top:55px}.foot{dis
   <div class="hero-art"><div class="orbit"><div class="bike">🛵</div><div class="float-card fc1">اختيار أسهل<small>حسب بلدك ومحافظتك</small></div><div class="float-card fc2">تواصل مباشر<small>اتصال أو واتساب</small></div></div></div>
  </div>
 </section>
+
 <main>
 <section class="section" id="find">
  <div class="wrap">
-  <div class="section-head"><div><div class="kicker">ابحث بسهولة</div><h2>اعثر على مندوب في منطقتك</h2><div class="section-sub">حدد البلد والمحافظة لعرض المندوبين المعتمدين فقط.</div></div></div>
+  <div class="section-head"><div><div class="kicker">ابحث بسهولة</div><h2>اعثر على مندوب في منطقتك</h2><div class="section-sub">حدد المحافظة أو ابحث بالاسم أو المنطقة لعرض المندوبين المعتمدين فقط.</div></div></div>
   <div class="panel search-panel">
    <div class="search-grid">
     <input type="hidden" id="countryFilter" value="مصر">
-    <div class="field"><label for="govFilter">المحافظة / المنطقة</label><select id="govFilter"><option value="">كل المحافظات</option></select></div>
+    <div class="field"><label for="govFilter">المحافظة / المنطقة</label><select id="govFilter" onchange="renderCouriers()"><option value="">كل المحافظات</option></select></div>
     <div class="field"><label for="searchFilter">بحث بالاسم أو المنطقة</label><input id="searchFilter" placeholder="مثال: أحمد، مدينة نصر..." oninput="renderCouriers()"></div>
     <button class="btn btn-primary search-btn" onclick="renderCouriers()">عرض المندوبين</button>
    </div>
@@ -83,19 +102,68 @@ footer{background:#101114;color:#c2c4cb;padding:30px 0;margin-top:55px}.foot{dis
   <div class="cards" id="courierCards"></div>
  </div>
 </section>
+
 <section class="section how" id="how">
  <div class="wrap">
   <div class="section-head"><div><div class="kicker">خطوات بسيطة</div><h2>كيف تعمل المنصة؟</h2><div class="section-sub">تجربة واضحة للعميل والمندوب، مع مراجعة التسجيلات قبل النشر.</div></div></div>
   <div class="steps">
-   <article class="step"><div class="stepno">١</div><h3>اختار موقعك</h3><p>العميل يحدد البلد والمحافظة، وتظهر له قائمة المندوبين المعتمدين في نفس المنطقة.</p></article>
-   <article class="step"><div class="stepno">٢</div><h3>قارن وتواصل</h3><p>شاهد اسم المندوب وسعر التوصيل ومناطق الخدمة، ثم تواصل معه عبر الاتصال أو واتساب.</p></article>
-   <article class="step"><div class="stepno">٣</div><h3>سجّل كمندوب</h3><p>أرسل بياناتك للمراجعة. بعد موافقة إدارة المنصة يظهر ملفك للعملاء ويمكن مشاركة رابطك وQR الخاص بك.</p></article>
+   <article class="step"><div class="stepno">١</div><h3>سجّل دخولك أو أنشئ حساباً</h3><p>يمكن للعميل أو المندوب تسجيل الدخول عبر Google أو إنشاء حساب جديد أو ربط حسابات التواصل.</p></article>
+   <article class="step"><div class="stepno">٢</div><h3>إرسال طلب المندوب والمراجعة</h3><p>يرسل المندوب بياناته وأسعار مناطقه، فتصل إلى لوحة الإدارة للمراجعة والموافقة عليها.</p></article>
+   <article class="step"><div class="stepno">٣</div><h3>ظهور الملف وتواصل العملاء</h3><p>بعد موافقة الإدارة يظهر المندوب للعملاء ويتواصلون معه عبر الاتصال أو واتساب أو رابط الخريطة.</p></article>
   </div>
   <div class="cta" style="margin-top:28px"><div><h2>أنت مندوب توصيل؟ انضم للشبكة</h2><p>سجّل بياناتك مرة واحدة، وبعد الموافقة ابدأ في استقبال العملاء.</p></div><button class="btn btn-primary" onclick="openRegister()">ابدأ التسجيل الآن</button></div>
  </div>
 </section>
 </main>
-<footer><div class="wrap foot"><div><strong>دليل التوصيل</strong><small>منصة مستقلة لعرض مندوبي التوصيل حسب الموقع.</small></div><div class="notice">نسخة تجريبية للواجهة: البيانات تُحفظ على هذا الجهاز فقط. يلزم ربط قاعدة بيانات وخدمة تسجيل دخول ونشر الموقع لتفعيل التسجيل والمراجعة المشتركة بين جميع المستخدمين.</div></div></footer>
+
+<footer>
+ <div class="wrap foot">
+  <div><strong>دليل التوصيل</strong><small>منصة مستقلة لعرض مندوبي التوصيل حسب الموقع.</small></div>
+  <div class="notice">مرتبطة بـ Firebase Authentication و Cloud Firestore.</div>
+ </div>
+</footer>
+
+<div class="modal-backdrop" id="authModal" onclick="backdropClose(event,'authModal')">
+ <div class="modal" style="max-width:460px">
+  <div class="modal-head"><h2>تسجيل الدخول أو إنشاء حساب</h2><button class="close" onclick="closeModal('authModal')">×</button></div>
+  <div class="field" style="margin-bottom:12px">
+   <label>نوع الحساب</label>
+   <select id="accountRoleSelect">
+    <option value="customer">عميل</option>
+    <option value="courier">مندوب توصيل (دلفري)</option>
+   </select>
+  </div>
+  <div class="auth-box" style="margin-bottom:16px">
+   <button type="button" class="btn-provider" onclick="signInGoogle()">المتابعة عبر حساب Google</button>
+   <button type="button" class="btn-provider btn-fb" onclick="signInFacebook()">المتابعة عبر حساب Facebook</button>
+   <button type="button" class="btn-provider" onclick="openInstagramInfo()">حساب Instagram (ربط بالملف)</button>
+  </div>
+  <div class="auth-tabs">
+   <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthMode('login')">تسجيل دخول</button>
+   <button type="button" class="auth-tab" id="tabSignup" onclick="switchAuthMode('signup')">إنشاء حساب جديد</button>
+  </div>
+  <form id="emailAuthForm" onsubmit="submitEmailAuth(event)">
+   <div class="form-grid">
+    <div class="field span2" id="signupNameField" style="display:none">
+     <label>الاسم الكامل *</label>
+     <input id="authNameInput" placeholder="اكتب اسمك">
+    </div>
+    <div class="field span2">
+     <label>البريد الإلكتروني *</label>
+     <input type="email" id="authEmailInput" required placeholder="name@example.com">
+    </div>
+    <div class="field span2">
+     <label>كلمة المرور *</label>
+     <input type="password" id="authPasswordInput" required minlength="6" placeholder="6 أحرف أو أرقام على الأقل">
+    </div>
+   </div>
+   <div class="form-actions">
+    <button class="btn btn-primary" type="submit" id="emailAuthSubmitBtn">دخول</button>
+    <button class="btn" style="background:#f0f1f3" type="button" onclick="closeModal('authModal')">إغلاق</button>
+   </div>
+  </form>
+ </div>
+</div>
 
 <div class="modal-backdrop" id="registerModal" onclick="backdropClose(event,'registerModal')">
  <div class="modal">
@@ -120,8 +188,8 @@ footer{background:#101114;color:#c2c4cb;padding:30px 0;margin-top:55px}.foot{dis
      <div class="phone-hint">اختياري — 11 رقمًا بالضبط بدون زيادة أو نقصان.</div>
     </div>
     <input type="hidden" name="country" value="مصر"><div class="field"><label>الدولة</label><input value="جمهورية مصر العربية" disabled></div>
-    <div class="field"><label>المحافظة / المنطقة *</label><select name="governorate" id="registerGov" required><option value="">اختر البلد أولًا</option></select></div>
-    <div class="field"><label>المدينة / المنطقة التفصيلية</label><input name="area" placeholder="مثال: مدينة نصر"></div>
+    <div class="field"><label>المحافظة / المنطقة *</label><select name="governorate" id="registerGov" required><option value="">اختر المحافظة</option></select></div>
+    <div class="field"><label>المدينة / المنطقة التفصيلية</label><input name="area" placeholder="مثال: شرق النيل / بياض / الفشن"></div>
     <div class="field"><label>سعر التوصيل يبدأ من *</label><input name="price" type="number" min="0" step="1" required placeholder="مثال: 30"></div>
     <div class="field"><label>العملة *</label><select name="currency" required><option value="جنيه مصري">جنيه مصري (EGP)</option></select></div>
     <div class="field span2"><label>مناطق التغطية والخدمات</label><textarea name="services" maxlength="350" placeholder="اكتب المناطق التي تخدمها ونوع التوصيل المتاح..."></textarea></div>
@@ -131,7 +199,7 @@ footer{background:#101114;color:#c2c4cb;padding:30px 0;margin-top:55px}.foot{dis
      <div class="smalltext" style="margin-top:5px">لو لم تكتب أسعار مناطق، سيظهر للعميل أن السعر يُحدد مباشرة معك عبر واتساب أو الاتصال.</div>
     </div>
    </div>
-   <div class="form-note">بعد إرسال الطلب ستظهر حالته «قيد المراجعة». لن يظهر ملفك للعملاء إلا بعد موافقة إدارة المنصة. لا تضع أي بيانات سرية في النموذج.</div>
+   <div class="form-note">بعد إرسال الطلب ستظهر حالته «قيد المراجعة». لن يظهر ملفك للعملاء إلا بعد موافقة إدارة المنصة.</div>
    <div class="form-actions"><button class="btn btn-primary" type="submit">إرسال طلب التسجيل</button><button class="btn" style="background:#f0f1f3" type="button" onclick="closeModal('registerModal')">إلغاء</button></div>
   </form>
  </div>
@@ -140,24 +208,26 @@ footer{background:#101114;color:#c2c4cb;padding:30px 0;margin-top:55px}.foot{dis
 <div class="modal-backdrop" id="adminPassModal" onclick="backdropClose(event,'adminPassModal')">
  <div class="modal" style="max-width:420px">
   <div class="modal-head"><h2>دخول لوحة الإدارة</h2><button class="close" onclick="closeModal('adminPassModal')">×</button></div>
-  <form onsubmit="verifyAdminPass(event)">
-   <div class="field">
-    <label>كلمة مرور الإدارة</label>
-    <input type="password" id="adminPassInput" required placeholder="أدخل كلمة المرور">
-   </div>
-   <div class="form-actions">
-    <button class="btn btn-primary" type="submit">دخول</button>
-    <button class="btn" style="background:#f0f1f3" type="button" onclick="closeModal('adminPassModal')">إلغاء</button>
-   </div>
-  </form>
+  <div>
+   <p style="font-size: 13px; color: var(--muted); margin-bottom: 16px;">سجّل الدخول بحساب Google المصرّح له بإدارة المنصة:</p>
+   <button type="button" class="btn-provider" onclick="signInGoogle()">تسجيل الدخول بواسطة Google</button>
+  </div>
  </div>
 </div>
 
 <div class="modal-backdrop" id="adminModal" onclick="backdropClose(event,'adminModal')">
  <div class="modal">
-  <div class="modal-head"><h2>مراجعة طلبات المندوبين</h2><button class="close" onclick="closeModal('adminModal')">×</button></div>
-  <div class="form-note">هذه لوحة مراجعة تجريبية على نفس الجهاز فقط، وليست لوحة إدارة آمنة للنشر العام. في النسخة النهائية يجب حمايتها بتسجيل دخول وصلاحيات من الخادم.</div>
-  <div id="adminList" class="admin-list"></div><h3 style="margin:24px 0 10px">المقترحات والشكاوى الواردة</h3><div id="feedbackAdminList" class="admin-list"></div>
+  <div class="modal-head">
+   <h2>مراجعة طلبات المندوبين (لوحة الإدارة)</h2>
+   <button class="close" onclick="closeModal('adminModal')">×</button>
+  </div>
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; flex-wrap:wrap">
+   <span id="adminUserEmail" style="font-size:12px; font-weight:800; color:var(--muted);"></span>
+   <button type="button" class="mini" style="background:#f0f1f3;" onclick="logoutUser()">تسجيل الخروج</button>
+  </div>
+  <div id="adminList" class="admin-list"></div>
+  <h3 style="margin:24px 0 10px">المقترحات والشكاوى الواردة</h3>
+  <div id="feedbackAdminList" class="admin-list"></div>
  </div>
 </div>
 
@@ -191,7 +261,7 @@ footer{background:#101114;color:#c2c4cb;padding:30px 0;margin-top:55px}.foot{dis
   <form id="locationForm" onsubmit="submitLocationOrder(event)">
    <input type="hidden" id="locCourierId">
    <div class="field">
-    <label>اكتب أو اختر المنطقة / المركز (مثال: وسط المدينة، شرق النيل، الفشن)</label>
+    <label>اكتب أو اختر المنطقة / المركز</label>
     <input id="locAreaInput" list="locAreaSuggestions" maxlength="80" placeholder="اكتب اسم المنطقة أو المركز..." oninput="updateLocationPricePreview()">
     <datalist id="locAreaSuggestions"></datalist>
    </div>
@@ -225,12 +295,83 @@ footer{background:#101114;color:#c2c4cb;padding:30px 0;margin-top:55px}.foot{dis
   <div id="profileContent"></div>
  </div>
 </div>
+
 <div class="toast" id="toast"></div>
+
 <script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAJmmiZiWn_rI2QvacLqnMgUY51g6Cik-o",
+  authDomain: "delivery-app-5c5c9.firebaseapp.com",
+  projectId: "delivery-app-5c5c9",
+  storageBucket: "delivery-app-5c5c9.appspot.com",
+  messagingSenderId: "425128869099",
+  appId: "1:425128869099:web:a550dde76f1892ba8592ae",
+  measurementId: "G-YBT0C8YQWL"
+};
+
+// ضع بريدك الإلكتروني الخاص بالأدمن هنا
+const ADMIN_EMAIL = "";
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+// حفظ جلسة تسجيل الدخول محلياً لتفادي مشاكل إعادة التوجيه
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+
 const governorates={"مصر":["القاهرة","الجيزة","الإسكندرية","القليوبية","الشرقية","الدقهلية","الغربية","المنوفية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","شمال سيناء","جنوب سيناء","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح"]};
-const KEY="daleel_couriers_v1";
-let couriers=JSON.parse(localStorage.getItem(KEY)||"[]").filter(x=>x.country==="مصر");
-function save(){localStorage.setItem(KEY,JSON.stringify(couriers));updateStats()}
+
+let couriers = [];
+let feedbackItems = [];
+let authMode = "login";
+let activeUser = null;
+
+function isAdminUser(user) {
+  if (!user || !user.email) return false;
+  if (!ADMIN_EMAIL) return true;
+  return user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+}
+
+function listenToCouriers() {
+  db.collection("couriers").onSnapshot((snapshot) => {
+    couriers = [];
+    snapshot.forEach((doc) => {
+      couriers.push({ id: doc.id, ...doc.data() });
+    });
+    renderCouriers();
+    updateStats();
+    if (document.getElementById("adminModal").classList.contains("show")) {
+      renderAdmin();
+    }
+  }, (err) => {
+    toast("خطأ في قراءة المندوبين: " + err.message);
+  });
+}
+
+function listenToFeedback() {
+  db.collection("feedback").orderBy("createdAt", "desc").onSnapshot((snapshot) => {
+    feedbackItems = [];
+    snapshot.forEach((doc) => {
+      feedbackItems.push({ id: doc.id, ...doc.data() });
+    });
+    if (document.getElementById("adminModal").classList.contains("show")) {
+      renderFeedbackAdmin();
+    }
+  }, () => {
+    db.collection("feedback").onSnapshot((snapshot) => {
+      feedbackItems = [];
+      snapshot.forEach((doc) => {
+        feedbackItems.push({ id: doc.id, ...doc.data() });
+      });
+      if (document.getElementById("adminModal").classList.contains("show")) {
+        renderFeedbackAdmin();
+      }
+    });
+  });
+}
+
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function digits(s){return String(s||"").replace(/\D/g,"")}
 function sanitizeElevenDigits(el){
@@ -248,10 +389,6 @@ function normalizeEgyptian11(raw){
  }
  return d.length === 11 ? d : "";
 }
-function formatPlus20(raw){
- const d = normalizeEgyptian11(raw);
- return d ? "+20" + d : "";
-}
 function phoneHref(p){
  const d = normalizeEgyptian11(p);
  return d ? "tel:+20" + d : "tel:" + digits(p);
@@ -260,15 +397,103 @@ function waHref(p){
  const d = normalizeEgyptian11(p);
  return d ? "https://wa.me/20" + d : "https://wa.me/" + digits(p);
 }
-function toast(t){const x=document.getElementById("toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),2800)}
+function toast(t){const x=document.getElementById("toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),3000)}
 function openModal(id){document.getElementById(id).classList.add("show")}
 function closeModal(id){document.getElementById(id).classList.remove("show")}
 function backdropClose(e,id){if(e.target.id===id)closeModal(id)}
 function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
 function openRegister(){document.getElementById("registerForm").reset();updateRegisterGov();openModal("registerModal")}
 function updateGovSelect(country,select){const list=governorates[country]||[];select.innerHTML='<option value="">كل المحافظات</option>'+list.map(x=>`<option>${esc(x)}</option>`).join("");}
-function updateGovernorateFilter(){const c=document.getElementById("countryFilter").value;updateGovSelect(c,document.getElementById("govFilter"));renderCouriers()}
 function updateRegisterGov(){const c="مصر";const el=document.getElementById("registerGov");const list=governorates[c]||[];el.innerHTML='<option value="">اختر المحافظة</option>'+list.map(x=>`<option>${esc(x)}</option>`).join("");}
+
+function openAuthModal(){
+  switchAuthMode("login");
+  openModal("authModal");
+}
+
+function switchAuthMode(mode){
+  authMode = mode;
+  document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("active", mode === "signup");
+  document.getElementById("signupNameField").style.display = mode === "signup" ? "block" : "none";
+  document.getElementById("emailAuthSubmitBtn").textContent = mode === "signup" ? "إنشاء الحساب" : "دخول";
+}
+
+function saveUserRoleProfile(user, role, displayName){
+  if (!user) return;
+  db.collection("users").doc(user.uid).set({
+    uid: user.uid,
+    email: user.email || "",
+    name: displayName || user.displayName || "",
+    role: role || "customer",
+    updatedAt: new Date().toISOString()
+  }, { merge: true }).catch(() => {});
+}
+
+// تسجيل الدخول بحساب جوجل باستخدام Popup مع اختيار الحساب
+function signInGoogle(){
+  const role = document.getElementById("accountRoleSelect")?.value || "customer";
+  const provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  auth.signInWithPopup(provider).then((res) => {
+    saveUserRoleProfile(res.user, role);
+    closeModal("authModal");
+    closeModal("adminPassModal");
+    toast("تم تسجيل الدخول بحساب Google");
+    if (role === "courier") openRegister();
+  }).catch((err) => {
+    toast("تعذر الدخول بـ Google: " + err.message);
+  });
+}
+
+// تسجيل الدخول بحساب فيسبوك باستخدام Popup
+function signInFacebook(){
+  const role = document.getElementById("accountRoleSelect")?.value || "customer";
+  const provider = new firebase.auth.FacebookAuthProvider();
+  auth.signInWithPopup(provider).then((res) => {
+    saveUserRoleProfile(res.user, role);
+    closeModal("authModal");
+    toast("تم تسجيل الدخول بحساب Facebook");
+    if (role === "courier") openRegister();
+  }).catch((err) => toast("تعذر الدخول بـ Facebook: فعّله أولاً من Sign-in method في Firebase"));
+}
+
+function openInstagramInfo(){
+  toast("إنستغرام لا يوفر تسجيل دخول مباشر قياسي في Firebase؛ يمكنك إضافته كرابط حساب للمندوب.");
+}
+
+function submitEmailAuth(e){
+  e.preventDefault();
+  const role = document.getElementById("accountRoleSelect")?.value || "customer";
+  const name = document.getElementById("authNameInput").value.trim();
+  const email = document.getElementById("authEmailInput").value.trim();
+  const pass = document.getElementById("authPasswordInput").value;
+
+  if (authMode === "signup") {
+    auth.createUserWithEmailAndPassword(email, pass).then((res) => {
+      if (name) res.user.updateProfile({ displayName: name });
+      saveUserRoleProfile(res.user, role, name);
+      closeModal("authModal");
+      toast("تم إنشاء الحساب بنجاح");
+      if (role === "courier") openRegister();
+    }).catch((err) => toast("خطأ أثناء إنشاء الحساب: " + err.message));
+  } else {
+    auth.signInWithEmailAndPassword(email, pass).then((res) => {
+      saveUserRoleProfile(res.user, role);
+      closeModal("authModal");
+      toast("تم تسجيل الدخول بنجاح");
+      if (role === "courier") openRegister();
+    }).catch((err) => toast("بيانات الدخول غير صحيحة: " + err.message));
+  }
+}
+
+function logoutUser(){
+  auth.signOut().then(() => {
+    closeModal("adminModal");
+    toast("تم تسجيل الخروج");
+  });
+}
+
 function submitRegistration(e){
  e.preventDefault();
  const f=new FormData(e.target);
@@ -285,20 +510,31 @@ function submitRegistration(e){
   return;
  }
  const rec={
-  id:"c"+Date.now().toString(36),
-  ...o,
-  phone:"+20"+phone11,
-  whatsapp:"+20"+wa11,
-  status:"pending",
-  busy:false,
-  createdAt:new Date().toISOString()
+  name: o.name,
+  phone: "+20" + phone11,
+  whatsapp: "+20" + wa11,
+  country: "مصر",
+  governorate: o.governorate,
+  area: o.area || "",
+  price: o.price,
+  currency: o.currency,
+  services: o.services || "",
+  zonePrices: o.zonePrices || "",
+  ownerUid: activeUser ? activeUser.uid : null,
+  status: "pending",
+  busy: false,
+  createdAt: new Date().toISOString()
  };
- couriers.push(rec);
- save();
- closeModal("registerModal");
- toast("تم استلام طلبك — قيد المراجعة");
- e.target.reset();
+
+ db.collection("couriers").add(rec).then(() => {
+  closeModal("registerModal");
+  toast("تم إرسال طلبك بنجاح — قيد المراجعة");
+  e.target.reset();
+ }).catch(err => {
+  toast("حدث خطأ أثناء الإرسال: " + err.message);
+ });
 }
+
 function renderCouriers(){
  const c="مصر",g=document.getElementById("govFilter").value,q=document.getElementById("searchFilter").value.trim().toLowerCase();
  const arr=couriers.filter(x=>x.status==="approved"&&(!c||x.country===c)&&(!g||x.governorate===g)&&(!q||[x.name,x.area,x.governorate,x.services].join(" ").toLowerCase().includes(q)));
@@ -317,68 +553,71 @@ function renderCouriers(){
  <div class="card-actions" style="margin-top:8px"><button type="button" class="mini" style="background:#fff0f0;color:#bb3434" onclick="rejectOrderNotifyCourier('${x.id}')">العميل رفض الأوردر</button></div>
  </article>`).join("");
 }
-function updateStats(){const approved=couriers.filter(x=>x.status==="approved");document.getElementById("statCouriers").textContent=approved.length.toLocaleString("ar-EG");document.getElementById("statGovernorates").textContent=new Set(approved.map(x=>x.country+"-"+x.governorate)).size.toLocaleString("ar-EG");}
-const ADMIN_PASS = "admin123"; // غيّر كلمة المرور دي لكلمة سر خاصة بك
+
+function updateStats(){
+ const approved=couriers.filter(x=>x.status==="approved");
+ document.getElementById("statCouriers").textContent=approved.length.toLocaleString("ar-EG");
+ document.getElementById("statGovernorates").textContent=new Set(approved.map(x=>x.country+"-"+x.governorate)).size.toLocaleString("ar-EG");
+}
 
 function openAdmin(){
- const inp = document.getElementById("adminPassInput");
- if(inp) inp.value = "";
- openModal("adminPassModal");
- setTimeout(()=>inp?.focus(), 100);
-}
-
-function verifyAdminPass(e){
- e.preventDefault();
- const inp = document.getElementById("adminPassInput");
- const val = (inp?.value || "").trim();
- if(val !== ADMIN_PASS){
-  toast("كلمة مرور الإدارة غير صحيحة");
-  return;
- }
- closeModal("adminPassModal");
- renderAdmin();
- renderFeedbackAdmin();
- openModal("adminModal");
-}
-
-function setBusyStatus(id, isBusy){
- const x = couriers.find(c => c.id === id);
- if(!x) return;
- x.busy = !!isBusy;
- save();
- renderAdmin();
- renderCouriers();
- toast(isBusy ? "تم تعيين المندوب: في أوردر" : "تم تعيين المندوب: متاح");
+  if (!activeUser) {
+    openModal("adminPassModal");
+    return;
+  }
+  if (!isAdminUser(activeUser)) {
+    toast("هذا الحساب غير مصرح له بدخول لوحة الإدارة");
+    return;
+  }
+  document.getElementById("adminUserEmail").textContent = activeUser.email || "";
+  renderAdmin();
+  renderFeedbackAdmin();
+  openModal("adminModal");
 }
 
 function courierToggleStatus(id){
  const x = couriers.find(c => c.id === id);
  if(!x) return;
- x.busy = !x.busy;
- save();
- renderCouriers();
- renderAdmin();
- toast(x.busy ? `تم تحديث حالة ${x.name} إلى: في أوردر حاليًا` : `تم تحديث حالة ${x.name} إلى: متاح`);
+ const newBusyState = !x.busy;
+ db.collection("couriers").doc(id).update({ busy: newBusyState }).then(() => {
+   toast(newBusyState ? `تم تحديث حالة ${x.name} إلى: في أوردر حاليًا` : `تم تحديث حالة ${x.name} إلى: متاح`);
+ });
 }
 
 function rejectOrderNotifyCourier(id){
  const x = couriers.find(c => c.id === id);
  if(!x) return;
- x.busy = false;
- save();
- renderAdmin();
- renderCouriers();
- const msg = encodeURIComponent(`مرحبًا ${x.name}، نود إعلامك بأن العميل رفض الأوردر السابق، وأصبحت متاحًا الآن.`);
- window.open(waHref(x.whatsapp) + "?text=" + msg, "_blank", "noopener,noreferrer");
- toast("تم تحديث حالة المندوب إلى متاح وفتح واتساب للإبلاغ");
+ db.collection("couriers").doc(id).update({ busy: false }).then(() => {
+   const msg = encodeURIComponent(`مرحبًا ${x.name}، نود إعلامك بأن العميل رفض الأوردر السابق، وأصبحت متاحًا الآن.`);
+   window.open(waHref(x.whatsapp) + "?text=" + msg, "_blank", "noopener,noreferrer");
+   toast("تم تحديث حالة المندوب إلى متاح وفتح واتساب للإبلاغ");
+ });
 }
+
 function renderAdmin(){
- const host=document.getElementById("adminList");const pending=couriers.filter(x=>x.status==="pending");const other=couriers.filter(x=>x.status!=="pending");
+ const host=document.getElementById("adminList");
+ const pending=couriers.filter(x=>x.status==="pending");
+ const other=couriers.filter(x=>x.status!=="pending");
  if(!couriers.length){host.innerHTML='<div class="empty">لا توجد طلبات تسجيل حتى الآن.</div>';return}
  host.innerHTML=pending.map(x=>adminRow(x,true)).join("")+(other.length?'<div style="font-weight:900;margin:15px 0 5px">السجلات الأخرى</div>'+other.map(x=>adminRow(x,false)).join(""):"");
 }
-function adminRow(x,pending){return `<div class="admin-item"><div><strong>${esc(x.name)} <span class="chip">${x.status==="pending"?"قيد المراجعة":x.status==="approved"?"معتمد":"موقوف"}</span> <span class="chip">${x.busy?"في أوردر":"متاح"}</span></strong><small>${esc(x.country)} • ${esc(x.governorate)} • ${esc(x.phone)} • ${esc(x.price)} ${esc(x.currency)}</small></div><div class="admin-actions">${pending?`<button class="mini approve" onclick="setStatus('${x.id}','approved')">موافقة</button><button class="mini reject" onclick="setStatus('${x.id}','rejected')">رفض</button>`:x.status==="approved"?`<button class="mini suspend" onclick="setStatus('${x.id}','suspended')">إيقاف</button>`:`<button class="mini approve" onclick="setStatus('${x.id}','approved')">إعادة تفعيل</button>`}<button class="mini" style="background:#fff4c7;color:#6e5300" onclick="setBusyStatus('${x.id}',${!x.busy})">${x.busy?"تعيين متاح":"في أوردر"}</button><button type="button" class="mini reject" onclick="deleteCourier('${x.id}')">حذف المندوب</button></div></div>`}
-function setStatus(id,status){const x=couriers.find(c=>c.id===id);if(x){x.status=status;save();renderAdmin();renderCouriers();toast("تم تحديث حالة المندوب")}}
+
+function adminRow(x,pending){
+  return `<div class="admin-item"><div><strong>${esc(x.name)} <span class="chip">${x.status==="pending"?"قيد المراجعة":x.status==="approved"?"معتمد":"موقوف"}</span> <span class="chip">${x.busy?"في أوردر":"متاح"}</span></strong><small>${esc(x.country)} • ${esc(x.governorate)} • ${esc(x.phone)} • ${esc(x.price)} ${esc(x.currency)}</small></div><div class="admin-actions">${pending?`<button class="mini approve" onclick="setStatus('${x.id}','approved')">موافقة</button><button class="mini reject" onclick="setStatus('${x.id}','rejected')">رفض</button>`:x.status==="approved"?`<button class="mini suspend" onclick="setStatus('${x.id}','suspended')">إيقاف</button>`:`<button class="mini approve" onclick="setStatus('${x.id}','approved')">إعادة تفعيل</button>`}<button class="mini" style="background:#fff4c7;color:#6e5300" onclick="setBusyStatus('${x.id}',${!x.busy})">${x.busy?"تعيين متاح":"في أوردر"}</button><button type="button" class="mini reject" onclick="deleteCourier('${x.id}')">حذف المندوب</button></div></div>`;
+}
+
+function setStatus(id,status){
+  db.collection("couriers").doc(id).update({ status: status }).then(() => {
+    toast("تم تحديث حالة المندوب");
+  });
+}
+
+function setBusyStatus(id, isBusy){
+  db.collection("couriers").doc(id).update({ busy: !!isBusy }).then(() => {
+    toast(isBusy ? "تم تعيين المندوب: في أوردر" : "تم تعيين المندوب: متاح");
+  });
+}
+
 function deleteCourier(id){
  const target = couriers.find(x => x.id === id);
  if(!target) return;
@@ -389,15 +628,12 @@ function deleteCourier(id){
 
 function confirmDeleteCourier(){
  const id = document.getElementById("pendingDeleteId").value;
- const target = couriers.find(x => x.id === id);
  closeModal("deleteConfirmModal");
- if(!target) return;
- couriers = couriers.filter(x => x.id !== id);
- save();
- renderAdmin();
- renderCouriers();
- toast(`تم حذف المندوب "${target.name}"`);
+ db.collection("couriers").doc(id).delete().then(() => {
+   toast("تم حذف المندوب بنجاح");
+ });
 }
+
 function showProfile(id){
  const x=couriers.find(c=>c.id===id);if(!x)return;
  const url=location.href.split("#")[0]+"?courier="+encodeURIComponent(id);
@@ -406,10 +642,9 @@ function showProfile(id){
  const target=document.getElementById("qrTarget");
  if(window.QRCode){new QRCode(target,{text:url,width:128,height:128,colorDark:"#111216",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H})}else{target.textContent="QR"}
 }
+
 function copyProfileLink(u){navigator.clipboard?.writeText(decodeURIComponent(u)).then(()=>toast("تم نسخ الرابط")).catch(()=>toast("انسخ الرابط من شريط العنوان بعد النشر"))}
 
-const FEEDBACK_KEY="daleel_feedback_v1";
-let feedbackItems=JSON.parse(localStorage.getItem(FEEDBACK_KEY)||"[]");
 function openFeedback(){document.getElementById("feedbackForm").reset();openModal("feedbackModal")}
 function submitFeedback(e){
  e.preventDefault();
@@ -424,21 +659,51 @@ function submitFeedback(e){
   }
   formattedContact="+20"+c11;
  }
- const item={id:"f"+Date.now().toString(36),...data,contact:formattedContact,status:"new",createdAt:new Date().toISOString()};
- feedbackItems.unshift(item);
- localStorage.setItem(FEEDBACK_KEY,JSON.stringify(feedbackItems));
- closeModal("feedbackModal");
- e.target.reset();
- toast("تم استلام رسالتك. شكرًا لمساعدتنا على التطوير.");
+ const item={
+  type: data.type,
+  name: data.name || "",
+  contact: formattedContact,
+  governorate: data.governorate || "",
+  message: data.message,
+  status: "new",
+  createdAt: new Date().toISOString()
+ };
+ db.collection("feedback").add(item).then(() => {
+   closeModal("feedbackModal");
+   e.target.reset();
+   toast("تم استلام رسالتك. شكرًا لمساعدتنا على التطوير.");
+ }).catch(err => {
+   toast("حدث خطأ أثناء الإرسال: " + err.message);
+ });
 }
+
 function renderFeedbackAdmin(){
  const host=document.getElementById("feedbackAdminList");
  if(!feedbackItems.length){host.innerHTML='<div class="empty">لا توجد مقترحات أو شكاوى حتى الآن.</div>';return}
  host.innerHTML=feedbackItems.map(x=>`<div class="admin-item"><div style="min-width:0"><strong>${esc(x.type)} — ${esc(x.name||"بدون اسم")} <span class="chip">${x.status==="new"?"جديدة":x.status==="review"?"قيد المراجعة":"تم الحل"}</span></strong><small>${esc(x.governorate||"")}${x.contact?" • "+esc(x.contact):""}</small><p style="margin:8px 0;white-space:pre-wrap">${esc(x.message)}</p><small>${new Date(x.createdAt).toLocaleString("ar-EG")}</small></div><div class="admin-actions"><button class="mini approve" onclick="feedbackStatus('${x.id}','done')">تم الحل</button><button class="mini suspend" onclick="feedbackStatus('${x.id}','review')">قيد المراجعة</button><button class="mini reject" onclick="deleteFeedback('${x.id}')">حذف</button></div></div>`).join("");
 }
-function feedbackStatus(id,status){const x=feedbackItems.find(v=>v.id===id);if(x){x.status=status;localStorage.setItem(FEEDBACK_KEY,JSON.stringify(feedbackItems));renderFeedbackAdmin()}}
-function deleteFeedback(id){if(!confirm("حذف هذه الرسالة؟"))return;feedbackItems=feedbackItems.filter(x=>x.id!==id);localStorage.setItem(FEEDBACK_KEY,JSON.stringify(feedbackItems));renderFeedbackAdmin()}
 
+function feedbackStatus(id,status){
+  db.collection("feedback").doc(id).update({ status: status });
+}
+
+function deleteFeedback(id){
+  if(!confirm("حذف هذه الرسالة؟")) return;
+  db.collection("feedback").doc(id).delete();
+}
+
+function isValidMapsUrl(raw){
+ const v=String(raw||"").trim();
+ if(!v) return true;
+ try{
+  const u=new URL(v);
+  if(u.protocol!=="https:" && u.protocol!=="http:") return false;
+  const host=u.hostname.toLowerCase();
+  return host.includes("google.") || host.includes("goo.gl") || host.includes("maps.app.goo.gl") || host.includes("waze.com");
+ }catch{
+  return false;
+ }
+}
 function parseCourierZonePrices(raw){
  const map=[];
  const text=String(raw||"").trim();
@@ -519,60 +784,34 @@ function submitLocationOrder(e){
  window.open(finalUrl,"_blank","noopener,noreferrer");
 }
 
-const translations={
-"دليل التوصيل":"Delivery Guide","منصة مصرية لخدمات التوصيل":"An Egyptian delivery directory",
-"ابحث عن مندوب":"Find a courier","لوحة الإدارة":"Admin panel","مقترحات وشكاوى":"Feedback & complaints","سجّل كمندوب +":"Register as a courier +",
-"شبكة مندوبي التوصيل":"Courier network","مندوب التوصيل المناسب،":"Find the right courier,","في محافظتك وبضغطة واحدة.":"in your governorate with one click.",
-"اختار بلدك ومحافظتك، واستعرض المندوبين المسجلين بالقرب منك. قارن بيانات التواصل وأسعار التوصيل، وتواصل مباشرة مع المندوب المناسب.":"Choose your governorate, browse approved local couriers, compare contact details and delivery prices, and contact the right courier directly.",
-"ابحث عن مندوب ←":"Find a courier ←","أنا مندوب وعايز أسجّل":"I'm a courier — register",
-"مندوب معتمد":"Approved couriers","محافظة":"Governorates","ابحث بسهولة":"Search easily","اعثر على مندوب في منطقتك":"Find a courier in your area",
-"حدد البلد والمحافظة لعرض المندوبين المعتمدين فقط.":"Select a governorate to view approved couriers only.",
-"المحافظة / المنطقة":"Governorate / area","كل المحافظات":"All governorates","بحث بالاسم أو المنطقة":"Search by name or area",
-"مثال: أحمد، مدينة نصر...":"e.g. Ahmed, Nasr City...","عرض المندوبين":"Show couriers","بيانات المندوبين المعتمدة فقط تظهر هنا":"Only approved courier profiles appear here",
-"كل المناطق":"All areas","لا يوجد مندوبون معتمدون في هذا الاختيار حتى الآن":"No approved couriers found for this selection",
-"جرّب اختيار محافظة أخرى أو ارجع لاحقًا.":"Try another governorate or check again later.",
-"كيف تعمل المنصة؟":"How it works","خطوات بسيطة":"Simple steps","تجربة واضحة للعميل والمندوب، مع مراجعة التسجيلات قبل النشر.":"A simple experience for customers and couriers, with applications reviewed before publishing.",
-"اختار موقعك":"Choose your location","العميل يحدد البلد والمحافظة، وتظهر له قائمة المندوبين المعتمدين في نفس المنطقة.":"Customers choose a governorate and see approved couriers in that area.",
-"قارن وتواصل":"Compare and contact","شاهد اسم المندوب وسعر التوصيل ومناطق الخدمة، ثم تواصل معه عبر الاتصال أو واتساب.":"View the courier's name, delivery price and service areas, then contact them by phone or WhatsApp.",
-"سجّل كمندوب":"Register as a courier","أرسل بياناتك للمراجعة. بعد موافقة إدارة المنصة يظهر ملفك للعملاء ويمكن مشاركة رابطك وQR الخاص بك.":"Submit your details for review. Once approved, your profile becomes visible and its link and QR code can be shared.",
-"أنت مندوب توصيل؟ انضم للشبكة":"Are you a courier? Join the network","سجّل بياناتك مرة واحدة، وبعد الموافقة ابدأ في استقبال العملاء.":"Register once and start receiving customer enquiries after approval.",
-"ابدأ التسجيل الآن":"Register now","منصة مستقلة لعرض مندوبي التوصيل حسب الموقع.":"An independent directory of local delivery couriers.",
-"نسخة تجريبية للواجهة: البيانات تُحفظ على هذا الجهاز فقط. يلزم ربط قاعدة بيانات وخدمة تسجيل دخول ونشر الموقع لتفعيل التسجيل والمراجعة المشتركة بين جميع المستخدمين.":"Prototype only: data is stored on this device. A secure backend, authentication and hosting are required for shared registration and administration.",
-"تسجيل مندوب توصيل جديد":"New courier registration","اسم المندوب / اسم النشاط *":"Courier / business name *","رقم الاتصال *":"Phone number *","رقم واتساب":"WhatsApp number",
-"جمهورية مصر العربية":"Arab Republic of Egypt","المحافظة / المنطقة *":"Governorate / area *","المدينة / المنطقة التفصيلية":"City / detailed area",
-"سعر التوصيل يبدأ من *":"Starting delivery price *","العملة *":"Currency *","جنيه مصري (EGP)":"Egyptian pound (EGP)",
-"مناطق التغطية والخدمات":"Service areas and details","بعد إرسال الطلب ستظهر حالته «قيد المراجعة». لن يظهر ملفك للعملاء إلا بعد موافقة إدارة المنصة. لا تضع أي بيانات سرية في النموذج.":"After submission, your application will be pending review. Your profile will not appear publicly until approved. Do not enter sensitive information.",
-"إرسال طلب التسجيل":"Submit registration","إلغاء":"Cancel","مراجعة طلبات المندوبين":"Courier applications","ملف المندوب":"Courier profile",
-"مقترحات وشكاوى ومساعدة":"Feedback, complaints & help","نوع الرسالة *":"Message type *","اقتراح":"Suggestion","شكوى":"Complaint","استفسار":"Question","بلاغ عن مندوب":"Report a courier","الاسم (اختياري)":"Name (optional)","رقم للتواصل (اختياري)":"Contact number (optional)","تفاصيل الرسالة *":"Message details *","إرسال الرسالة":"Send message",
-"اتصال":"Call","واتساب":"WhatsApp","الملف و QR":"Profile & QR","معتمد":"Approved","موقوف":"Suspended","قيد المراجعة":"Under review","موافقة":"Approve","رفض":"Reject","إيقاف":"Suspend","إعادة تفعيل":"Reactivate","حذف":"Delete","سجلات أخرى":"Other records"
-};
-let currentLang="ar";
-const reverseTranslations=Object.fromEntries(Object.entries(translations).map(([a,b])=>[b,a]));
-function applyLanguage(lang){
- currentLang=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- document.body.style.textAlign=lang==="ar"?"right":"left";
- const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
- while(n=walker.nextNode()){const raw=n.nodeValue.trim();if(lang==="en"&&translations[raw])n.nodeValue=n.nodeValue.replace(raw,translations[raw]);else if(lang==="ar"&&reverseTranslations[raw])n.nodeValue=n.nodeValue.replace(raw,reverseTranslations[raw])}
- document.querySelectorAll("[placeholder]").forEach(el=>{const v=el.getAttribute("placeholder");if(lang==="en"&&translations[v])el.setAttribute("placeholder",translations[v]);else if(lang==="ar"&&reverseTranslations[v])el.setAttribute("placeholder",reverseTranslations[v])});
- document.getElementById("langToggle").textContent=lang==="ar"?"English":"العربية";
- localStorage.setItem("daleel_lang",lang);
-}
-function toggleLanguage(){applyLanguage(currentLang==="ar"?"en":"ar")}
+auth.onAuthStateChanged((user) => {
+  activeUser = user;
+  const badge = document.getElementById("currentUserBadge");
+  const authBtn = document.getElementById("authNavBtn");
+  if (user) {
+    badge.style.display = "inline-flex";
+    badge.textContent = user.email || user.displayName || "حساب نشط";
+    authBtn.textContent = "خروج";
+    authBtn.onclick = logoutUser;
+  } else {
+    badge.style.display = "none";
+    authBtn.textContent = "تسجيل الدخول";
+    authBtn.onclick = openAuthModal;
+  }
+});
 
-function isValidMapsUrl(raw){
- const v=String(raw||"").trim();
- if(!v) return true;
- try{
-  const u=new URL(v);
-  if(u.protocol!=="https:" && u.protocol!=="http:") return false;
-  const host=u.hostname.toLowerCase();
-  return host.includes("google.") || host.includes("goo.gl") || host.includes("maps.app.goo.gl") || host.includes("waze.com");
- }catch{
-  return false;
- }
-}
-function init(){document.getElementById("registerCountry")?.setAttribute("value","مصر");updateGovSelect("مصر",document.getElementById("govFilter"));renderCouriers();updateStats();applyLanguage(localStorage.getItem("daleel_lang")||"ar");
- const id=new URLSearchParams(location.search).get("courier");if(id){const x=couriers.find(c=>c.id===id&&c.status==="approved");if(x)setTimeout(()=>showProfile(id),350)}
+function init(){
+  document.getElementById("registerCountry")?.setAttribute("value","مصر");
+  updateGovSelect("مصر",document.getElementById("govFilter"));
+  listenToCouriers();
+  listenToFeedback();
+  const id=new URLSearchParams(location.search).get("courier");
+  if(id){
+    setTimeout(()=>{
+      const x=couriers.find(c=>c.id===id&&c.status==="approved");
+      if(x) showProfile(id);
+    }, 1000);
+  }
 }
 init();
 </script>
